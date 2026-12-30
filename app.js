@@ -41,9 +41,10 @@ function cardHTML(item) {
         </div>
         <h3>${item.title}</h3>
         <p>${item.desc}</p>
+        <p class="muted-text"><strong>Fort:</strong> ${item.fort} &bull; <strong>WARC:</strong> <code>${item.warc}</code></p>
       </div>
       <div class="card-footer">
-        <small class="muted-text">ID: ${item.id}</small>
+        <small class="muted-text">ID: ${item.id} &bull; ${item.size}</small>
         <button class="btn" onclick="openMetadata('${item.id}')">View Metadata</button>
       </div>
     </div>
@@ -70,6 +71,9 @@ function renderProfiles() {
             <span class="badge">${f.period}</span>
             <h3>${f.name}</h3>
             <p>${f.desc}</p>
+            <p class="muted-text"><strong>Location:</strong> ${f.location}</p>
+            <p class="muted-text"><strong>Type:</strong> ${f.defenseType}</p>
+            <p class="muted-text"><strong>Key Features:</strong> ${f.highlights}</p>
           </div>
           <div class="card-footer">
             <small class="muted-text">${count} linked record(s)</small>
@@ -79,6 +83,46 @@ function renderProfiles() {
       `;
     })
     .join('');
+}
+
+function renderImplementationNotes() {
+  const el = document.getElementById('implementation-notes');
+  if (!el || typeof implementationNotes === 'undefined') return;
+  el.innerHTML = `
+    <div class="grid">
+      <div class="card">
+        <h3>Repository Model</h3>
+        <p>${implementationNotes.portalModel}</p>
+      </div>
+      <div class="card">
+        <h3>Metadata Standard</h3>
+        <p>${implementationNotes.metadataStandards}</p>
+      </div>
+      <div class="card">
+        <h3>Limitations</h3>
+        <p>${implementationNotes.limitations}</p>
+      </div>
+      <div class="card">
+        <h3>Future Enhancements</h3>
+        <p>${implementationNotes.futureWork}</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderAboutMeta() {
+  const el = document.getElementById('about-meta');
+  if (!el || typeof aboutInfo === 'undefined') return;
+  el.innerHTML = `
+    <div class="card">
+      <h3>Course &amp; Submission Context</h3>
+      <p><strong>Course:</strong> ${aboutInfo.course}</p>
+      <p><strong>Institution:</strong> ${aboutInfo.institution}</p>
+      <p><strong>Group:</strong> ${aboutInfo.group} &bull; <strong>Lecturer:</strong> ${aboutInfo.lecturer}</p>
+      <p><strong>Submission Date:</strong> ${aboutInfo.submissionDate}</p>
+      <p>${aboutInfo.significance}</p>
+    </div>
+  `;
 }
 
 function filterByFort(fortName) {
@@ -170,4 +214,6 @@ renderStats();
 renderFeatured();
 filterCollection('All');
 renderProfiles();
+renderImplementationNotes();
+renderAboutMeta();
 renderDirectory();

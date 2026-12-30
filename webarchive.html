@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>MalayFort Archive — Profil Kubu &amp; Flip Card</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="mystyle.css" />
+</head>
+<body>
+<div class="header">
+  <h1>MALAYFORT ARCHIVE — REPOSITORY PORTAL</h1>
+  <p>Koleksi arkib web berkaitan kubu Melayu bersejarah dan struktur pertahanan (PDF, JPEG/PNG, MP4/MP3) dengan metadata deskriptif, teknikal, dan pemeliharaan.</p>
+</div>
+<div class="banner-strip">
+  <strong>ICM561 Web Archiving</strong> &bull; Group SI2634A &bull; Read-Only Curated Heritage Repository &bull; Captured: 30 Dec 2026
+</div>
+<div class="topnav">
+  <a href="index.html">UTAMA</a>
+  <a href="koleksi.html">KOLEKSI</a>
+  <a href="webarchive.html">PROFIL KUBU &amp; ARKIB</a>
+  <a href="contact.html">HUBUNGI &amp; IMPLEMENTASI</a>
+</div>
+<div class="container">
+  <h2>Profil Kubu Melayu Bersejarah (Lalukan Kursor pada Kad)</h2>
+  <p>Kad interaktif diadaptasi daripada templat <code>webarchive.html</code> untuk menghubungkan konteks kubu dengan direktori carian.</p>
+  <div class="flip-grid" id="flipGrid"></div>
+</div>
+<footer>
+  <p>This project is for academic purposes only! | ICM561 | 2026</p>
+  <p>Updated by: Nur Sorfina Bahirah, Khairun Awanis, Dini Zulaikha, Wan Nur Mazeda Zazleen | Group SI2634A</p>
+  <p>Advisor: Dr. Farrah Diana Saiful Bahry <a href="mailto:farrahdiana@uitm.edu.my">Emel</a></p>
+  <p>Powered By: <img src="IMAGE/httrack1.png" alt="HTTrack Logo" width="140" height="36" style="vertical-align:middle;"></p>
+</footer>
+<script src="archive-data.js"></script>
+<script>
+  document.querySelectorAll('.topnav a')[2].classList.add('active');
+  document.getElementById('flipGrid').innerHTML = fortProfiles.map((f) => `
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front"><h3>${f.name}</h3><p>${f.state} &bull; ${f.period}</p><small>${f.defenseType}</small></div>
+        <div class="flip-card-back"><h3>${f.name}</h3><p style="font-size:13px;">${f.desc}</p><a href="koleksi.html?fort=${encodeURIComponent(f.name)}">Buka Rekod Arkib</a></div>
+      </div>
+    </div>
+  `).join('');
+</script>
+</body>
+</html>

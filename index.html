@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Descriptive Metadata (ICM561 Standard) -->
+  <meta name="title" content="MalayFort Archive — Web Archiving Repository for Historical Malay Forts and Defensive Structures" />
+  <meta name="description" content="MalayFort Archive is a curated web portal repository preserving historical documents (PDF), images/maps (JPEG/PNG), and audiovisual materials (MP4/MP3) on Malay forts and defensive structures in Malaysia." />
+  <meta name="keywords" content="MalayFort Archive, Malay Forts, Defensive Structures, Web Archiving, ICM561, UiTM, Kota Kuala Kedah, Kota Lukut, Kota Ngah Ibrahim, Kota Melawati, Digital Preservation" />
+  <meta name="author" content="ICM561 Group SI2634A — Nur Sorfina Bahirah, Khairun Awanis, Dini Zulaikha, Wan Nur Mazeda Zazleen" />
+  <meta name="organization" content="Universiti Teknologi MARA (UiTM), Faculty of Information Science" />
+  <!-- Technical & Preservation Metadata -->
+  <meta name="repository.type" content="Website / Portal Repository" />
+  <meta name="preservation.standard" content="Descriptive, Technical & Preservation HTML Metadata (Dublin Core / PREMIS-inspired)" />
+  <meta name="preservation.date_created" content="2026-12-30" />
+  <meta name="preservation.status" content="Active — Read-Only Curated Archive" />
+  <meta name="preservation.file_formats" content="PDF, JPEG, PNG, MP4, MP3, WARC" />
+  <title>MalayFort Archive — Historical Malay Forts &amp; Defensive Structures</title>
+  <style>
+    :root {
+      --primary: #1f3344;
+      --primary-dark: #152330;
+      --accent: #8b5a2b;
+      --accent-light: #d4a373;
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #262626;
+      --muted: #5f6368;
+      --border: #dfd8ce;
+      --success-bg: #e6f4ea;
+      --success-text: #137333;
+      --badge-bg: #efe6dc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.4rem 2rem;
+      border-bottom: 4px solid var(--accent-light);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand h1 { font-size: 1.65rem; letter-spacing: 0.4px; }
+    .brand p { font-size: 0.9rem; color: #dbe4ec; }
+    .header-meta {
+      text-align: right;
+      font-size: 0.85rem;
+      color: #dbe4ec;
+    }
+    nav {
+      background: var(--primary-dark);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem;
+      padding: 0 1rem;
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      color: #e6edf3;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      min-height: 68vh;
+    }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .hero {
+      background: linear-gradient(135deg, #1f3344 0%, #4d3826 100%);
+      color: #fff;
+      padding: 2.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.75rem;
+    }
+    .hero h2 { font-size: 2rem; margin-bottom: 0.6rem; }
+    .hero p { max-width: 760px; color: #eaeaea; margin-bottom: 1.35rem; font-size: 1rem; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .stat-card .num { font-size: 1.65rem; font-weight: 700; color: var(--primary); }
+    .stat-card .label { font-size: 0.85rem; color: var(--muted); }
+    .btn {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #1a1a1a;
+      border: none;
+      padding: 0.6rem 1.15rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #c5915e; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #2c475e; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary); color: #fff; }
+    .section-title {
+      font-size: 1.45rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--accent-light);
+      padding-bottom: 0.35rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { color: var(--primary); margin-bottom: 0.45rem; font-size: 1.12rem; }
+    .card p { font-size: 0.92rem; color: #444; margin-bottom: 0.85rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      margin-right: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .badge-status {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+      align-items: center;
+    }
+    input[type="text"], select {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.93rem;
+      background: #fff;
+    }
+    input[type="text"] { flex: 1; min-width: 240px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      background: #fff;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #ece6de; color: var(--primary); font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    pre {
+      background: #1a242f;
+      color: #e6edf3;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin: 0.75rem 0;
+    }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .step-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      max-width: 740px;
+      width: 100%;
+      border-radius: 10px;
+      padding: 1.5rem;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+    footer {
+      background: var(--primary);
+      color: #dbe4ec;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 3rem;
+      font-size: 0.87rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>MalayFort Archive</h1>
+        <p>A Web Archiving Repository for Historical Malay Forts &amp; Defensive Structures</p>
+      </div>
+      <div class="header-meta">
+        <div>UiTM &bull; Faculty of Information Science</div>
+        <div>ICM561 Web Archiving &bull; Group SI2634A</div>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Main Navigation">
+    <div class="nav-inner">
+      <button class="active" onclick="showPage('home', this)">Home</button>
+      <button onclick="showPage('collections', this)">Collections (Archive)</button>
+      <button onclick="showPage('search', this)">Search &amp; Directory</button>
+      <button onclick="showPage('profiles', this)">Fort Profiles</button>
+      <button onclick="showPage('implementation', this)">Implementation &amp; Metadata</button>
+      <button onclick="showPage('about', this)">About &amp; References</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h2>Preserving Malaysia's Defensive Heritage</h2>
+        <p>A structured Web Portal Repository dedicated to collecting, organizing, and preserving historical documents (PDF), images &amp; maps (JPEG/PNG), and audiovisual materials (MP4/MP3) documenting Malay forts and defensive structures—complete with standardized descriptive, technical, and preservation metadata.</p>
+        <button class="btn" onclick="navTo('collections')">Browse Collections</button>
+        <button class="btn btn-primary" style="margin-left:0.5rem;" onclick="navTo('search')">Search Archive</button>
+        <button class="btn btn-primary" style="margin-left:0.5rem;" onclick="navTo('implementation')">View Implementation</button>
+      </div>
+
+      <div class="stats-row" id="stats-row"></div>
+
+      <h3 class="section-title">Featured Archival Records</h3>
+      <div class="grid" id="featured-grid"></div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section id="collections" class="page">
+      <h2 class="section-title">Collections (Main Archive Hub)</h2>
+      <p>Browse curated, read-only web archive objects grouped by format. Every item includes full <strong>Descriptive</strong>, <strong>Technical</strong>, and <strong>Preservation</strong> metadata records plus WARC package references.</p>
+      <div class="controls">
+        <button class="btn" onclick="filterCollection('All')">All Formats</button>
+        <button class="btn btn-outline" onclick="filterCollection('PDF')">Documents (PDF)</button>
+        <button class="btn btn-outline" onclick="filterCollection('Image')">Images &amp; Maps (JPEG/PNG)</button>
+        <button class="btn btn-outline" onclick="filterCollection('Audiovisual')">Audiovisual (MP4/MP3)</button>
+      </div>
+      <div class="grid" id="collections-grid"></div>
+    </section>
+
+    <!-- SEARCH / DIRECTORY -->
+    <section id="search" class="page">
+      <h2 class="section-title">Search &amp; Archive Directory</h2>
+      <p>Filter archived items by keyword, historical fort name, state/location, or digital file format.</p>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search by title, fort name, keyword, or organization..." oninput="renderDirectory()" />
+        <select id="stateFilter" onchange="renderDirectory()">
+          <option value="All">All States</option>
+          <option value="Kedah">Kedah</option>
+          <option value="Negeri Sembilan">Negeri Sembilan</option>
+          <option value="Perak">Perak</option>
+          <option value="Selangor">Selangor</option>
+        </select>
+        <select id="formatFilter" onchange="renderDirectory()">
+          <option value="All">All Formats</option>
+          <option value="PDF">PDF</option>
+          <option value="Image">Image</option>
+          <option value="Audiovisual">Audiovisual</option>
+        </select>
+      </div>
+      <div id="resultCount" style="font-size:0.88rem; color:var(--muted); margin-bottom:0.4rem;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Fort / Site</th>
+              <th>State</th>
+              <th>Format</th>
+              <th>WARC Package</th>
+              <th>Captured</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="directory-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FORT PROFILES -->
+    <section id="profiles" class="page">
+      <h2 class="section-title">Historical Fort Profiles</h2>
+      <p>Contextual profiles linking Malaysia's historic defensive structures directly to their preserved digital records.</p>
+      <div class="grid" id="profiles-grid"></div>
+    </section>
+
+    <!-- IMPLEMENTATION & METADATA -->
+    <section id="implementation" class="page">
+      <h2 class="section-title">Implementation &amp; Metadata Standards</h2>
+      <div class="card">
+        <h3>Operational Web Archiving Workflow</h3>
+        <p>MalayFort Archive follows a five-stage preservation workflow aligned with ICM561 Web Archiving standards:</p>
+        <div class="workflow-grid">
+          <div class="step-box">
+            <div class="step-num">Stage 1</div>
+            <strong>Selection &amp; Acquisition</strong>
+            <p style="font-size:0.85rem; margin-top:0.25rem;">Identify authoritative web sources covering historical Malay forts and defensive structures.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Stage 2</div>
+            <strong>Capture &amp; Preparation</strong>
+            <p style="font-size:0.85rem; margin-top:0.25rem;">Normalize PDFs, images, maps, and audiovisual files into stable, read-only web formats.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Stage 3</div>
+            <strong>Metadata Tagging</strong>
+            <p style="font-size:0.85rem; margin-top:0.25rem;">Embed descriptive, technical, and preservation metadata in HTML <code>&lt;head&gt;</code> and item records.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Stage 4</div>
+            <strong>Web Publishing</strong>
+            <p style="font-size:0.85rem; margin-top:0.25rem;">Organize objects into categorized Collections, Fort Profiles, and searchable Directory tables.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Stage 5</div>
+            <strong>Access &amp; Retrieval</strong>
+            <p style="font-size:0.85rem; margin-top:0.25rem;">Enable researchers and visitors to search, filter, preview, and inspect provenance metadata.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">HTML &lt;head&gt; Metadata Applied</h3>
+      <p>The following standardized metadata tags are embedded directly in the portal's <code>&lt;head&gt;</code> element for indexing, discoverability, and archival context:</p>
+      <pre>&lt;meta name="title" content="MalayFort Archive — Web Archiving Repository" /&gt;
+&lt;meta name="description" content="Preserving PDF, JPEG/PNG, and MP4/MP3 records on historical Malay forts." /&gt;
+&lt;meta name="keywords" content="MalayFort Archive, Malay Forts, ICM561, UiTM, Web Archiving" /&gt;
+&lt;meta name="author" content="ICM561 Group SI2634A" /&gt;
+&lt;meta name="repository.type" content="Website / Portal Repository" /&gt;
+&lt;meta name="preservation.standard" content="Descriptive, Technical &amp; Preservation HTML Metadata" /&gt;
+&lt;meta name="preservation.date_created" content="2026-12-30" /&gt;
+&lt;meta name="preservation.status" content="Active — Read-Only Curated Archive" /&gt;</pre>
+
+      <h3 class="section-title">Three-Tier Metadata Schema Table</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metadata Type</th>
+              <th>Fields / Columns</th>
+              <th>Purpose in MalayFort Archive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Descriptive Metadata</strong></td>
+              <td>Title of Content, Fort Name, State/Location, Organization, Author, Description, Keywords</td>
+              <td>Supports indexing, categorization, and keyword search discovery across the portal.</td>
+            </tr>
+            <tr>
+              <td><strong>Technical Metadata</strong></td>
+              <td>Original Website URL, File Format, File Size / Duration, No. of Archive Files, WARC Package</td>
+              <td>Documents file structure and format compatibility to prevent technical obsolescence.</td>
+            </tr>
+            <tr>
+              <td><strong>Preservation Metadata</strong></td>
+              <td>Date Captured, Last Verified Date, Preservation Status, Archive Integrity Note, Checksum (SHA-256)</td>
+              <td>Maintains authenticity, provenance, and long-term auditability of read-only holdings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ABOUT & REFERENCES -->
+    <section id="about" class="page">
+      <h2 class="section-title">About MalayFort Archive &amp; References</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Project Objectives</h3>
+          <ul style="margin-left:1.25rem; display:grid; gap:0.5rem; font-size:0.92rem;">
+            <li>To identify, collect, and preserve digital web resources (documents, images, and audiovisual materials) related to Historical Malay Forts and Defensive Structures within a structured web archive repository.</li>
+            <li>To design and implement a functional website/portal repository supported by standardized web archiving metadata (descriptive, technical, and preservation metadata) to ensure long-term accessibility and discoverability.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Team Member Roles (Group SI2634A)</h3>
+          <ul style="margin-left:1.25rem; display:grid; gap:0.45rem; font-size:0.92rem;">
+            <li><strong>Nur Sorfina Bahirah Binti Amidun (2026133071)</strong> — Project Lead &amp; Content Architecture</li>
+            <li><strong>Khairun Awanis Binti Ab Rahman (2026122207)</strong> — Metadata Specialist &amp; Documentation</li>
+            <li><strong>Dini Zulaikha Binti Mohd Shukr (2026138781)</strong> — Web Portal Developer &amp; UI/UX Design</li>
+            <li><strong>Wan Nur Mazeda Zazleen Binti Wan Mohd Zakri (2026122571)</strong> — Collection Curator &amp; Quality Testing</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="section-title">Academic &amp; Archival References</h3>
+      <div class="card">
+        <ul style="margin-left:1.25rem; display:grid; gap:0.5rem; font-size:0.91rem;">
+          <li>Allen, M. (2008). Digital curation &amp; digital archiving: A view from the American Archivist. <em>The American Archivist</em>, 71(2), 530–547.</li>
+          <li>Gupta, A., &amp; Sharma, R. (2017). Web archiving techniques, challenges, and solutions. <em>Library Hi Tech News</em>, 34(8), 5–15.</li>
+          <li>MacCallum, S., &amp; Kirschenbaum, M. (2011). Digital preservation theory and application. <em>International Journal of Digital Curation</em>, 6(2), 61–78.</li>
+          <li>Mitchell, A. D. (2019). Scalability and flexibility in web archiving. <em>Digital Preservation Quarterly</em>, 9(3), 34–50.</li>
+          <li>Ramadhani, M. A., &amp; Suyanto, E. (2023). Design and implementation of a web-based digital archiving system for academic research. <em>Journal of Information Technology</em>, 12(5), 50–62.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- METADATA MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle" style="color:var(--primary);"></h3>
+          <small id="modalSubtitle" style="color:var(--muted);"></small>
+        </div>
+        <button class="btn btn-primary" onclick="closeModalBtn()">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 MalayFort Archive | Universiti Teknologi MARA (UiTM) — Web Archiving (ICM561) | Group SI2634A</p>
+    <p>Prepared for Dr. Farrah Diana Binti Saiful Bahry &bull; Last Updated: 30 December 2026</p>
+  </footer>
+
+  <script>
+    const archiveItems = [
+      {
+        id: "MFA-001",
+        title: "Kota Kuala Kedah Historical Report",
+        fort: "Kota Kuala Kedah",
+        state: "Kedah",
+        format: "PDF",
+        org: "Arkib Negara Malaysia",
+        author: "Heritage Research Unit",
+        keywords: "Kedah, masonry fort, maritime defense, 18th century",
+        desc: "Archival report detailing the brick walls, gateway architecture, and strategic coastal defense role of Kota Kuala Kedah.",
+        sourceUrl: "https://example.gov.my/archive/kota-kuala-kedah-report",
+        size: "4.8 MB (PDF, 28 pages)",
+        files: "12 files archived",
+        duration: "Captured in 41 sec",
+        warc: "kota_kuala_kedah_2026.warc",
+        dateCaptured: "2026-12-30",
+        status: "Verified Read-Only",
+        checksum: "sha256:9f86d081884c7d659a2feaa0c55ad015"
+      },
+      {
+        id: "MFA-002",
+        title: "Kota Lukut Topographic Map & Floor Plan",
+        fort: "Kota Lukut",
+        state: "Negeri Sembilan",
+        format: "Image",
+        org: "Malay Heritage Survey",
+        author: "Cartography Archive",
+        keywords: "Lukut, Raja Jumaat, hill fort, ramparts, blueprint",
+        desc: "High-resolution PNG/JPEG scan of the hill fort ramparts, defensive ditches, and surrounding tin-mining settlement layout.",
+        sourceUrl: "https://example.org.my/heritage/kota-lukut-plan",
+        size: "3.2 MB (PNG, 3840x2160)",
+        files: "8 files archived",
+        duration: "Captured in 24 sec",
+        warc: "kota_lukut_maps_2026.warc",
+        dateCaptured: "2026-12-30",
+        status: "Verified Read-Only",
+        checksum: "sha256:4b227777d4dd1fc61c6f884f48641d02"
+      },
+      {
+        id: "MFA-003",
+        title: "Kota Ngah Ibrahim Virtual Tour & Oral History",
+        fort: "Kota Ngah Ibrahim",
+        state: "Perak",
+        format: "Audiovisual",
+        org: "Malaysian Cultural Media",
+        author: "Documentary Team",
+        keywords: "Matang, Larut, oral history, virtual tour, Perak",
+        desc: "MP4 documentary and oral history walkthrough covering the fortified residence and administrative complex in Matang, Perak.",
+        sourceUrl: "https://example.org.my/media/kota-ngah-ibrahim-tour",
+        size: "42.5 MB (MP4, 06:40)",
+        files: "5 files archived",
+        duration: "Captured in 1 min 13 sec",
+        warc: "kota_ngah_ibrahim_av_2026.warc",
+        dateCaptured: "2026-12-30",
+        status: "Verified Read-Only",
+        checksum: "sha256:ef2d127de37b942baad06145e54b0c61"
+      },
+      {
+        id: "MFA-004",
+        title: "Kota Melawati Coastal Defense Essay",
+        fort: "Kota Melawati",
+        state: "Selangor",
+        format: "PDF",
+        org: "UiTM Historical Collection",
+        author: "ICM561 Case Study",
+        keywords: "Kuala Selangor, cannons, earthen fort, estuary",
+        desc: "Scholarly overview examining the earthen defenses, colonial-era cannons, and strategic estuary position of Kota Melawati.",
+        sourceUrl: "https://example.edu.my/uitm/kota-melawati-essay",
+        size: "2.1 MB (PDF, 14 pages)",
+        files: "6 files archived",
+        duration: "Captured in 19 sec",
+        warc: "kota_melawati_doc_2026.warc",
+        dateCaptured: "2026-12-30",
+        status: "Verified Read-Only",
+        checksum: "sha256:e7f6c011776e8db7cd330b54174fd76f"
+      },
+      {
+        id: "MFA-005",
+        title: "Kota Kuala Kedah Archival Photography Set",
+        fort: "Kota Kuala Kedah",
+        state: "Kedah",
+        format: "Image",
+        org: "Malaysian Architectural Archive",
+        author: "Field Documentation Unit",
+        keywords: "Kedah, photography, brick gate, bastion, JPEG",
+        desc: "Preserved JPEG gallery documenting structural masonry details, cannon embrasures, and the riverfront wall of Kota Kuala Kedah.",
+        sourceUrl: "https://example.org.my/photos/kota-kuala-kedah-set",
+        size: "11.4 MB (JPEG, 9 images)",
+        files: "10 files archived",
+        duration: "Captured in 32 sec",
+        warc: "kota_kuala_kedah_photos_2026.warc",
+        dateCaptured: "2026-12-30",
+        status: "Verified Read-Only",
+        checksum: "sha256:7902699be42c8a8e46fbbb4501726517"
+      },
+      {
+        id: "MFA-006",
+        title: "Kota Lukut Defensive Heritage Audio Brief",
+        fort: "Kota Lukut",
+        state: "Negeri Sembilan",
+        format: "Audiovisual",
+        org: "Negeri Sembilan Heritage Oral Archive",
+        author: "Curatorial Narrator",
+        keywords: "Lukut, audio guide, MP3, heritage narration",
+        desc: "MP3 oral brief summarizing the 19th-century construction and historical significance of Kota Lukut for researchers and students.",
+        sourceUrl: "https://example.org.my/audio/kota-lukut-brief",
+        size: "8.7 MB (MP3, 04:15)",
+        files: "3 files archived",
+        duration: "Captured in 15 sec",
+        warc: "kota_lukut_audio_2026.warc",
+        dateCaptured: "2026-12-30",
+        status: "Verified Read-Only",
+        checksum: "sha256:2c624232cdd221771294dfbb310aca00"
+      }
+    ];
+
+    const fortProfiles = [
+      { name: "Kota Kuala Kedah", state: "Kedah", period: "18th Century", desc: "Historic coastal fortress guarding the mouth of the Kedah River, reconstructed in brick to defend against maritime threats." },
+      { name: "Kota Lukut", state: "Negeri Sembilan", period: "19th Century", desc: "Strategic hill fort built by Raja Jumaat to protect the thriving Lukut tin-mining settlement, featuring earthen ramparts and bastions." },
+      { name: "Kota Ngah Ibrahim", state: "Perak", period: "19th Century", desc: "Fortified residence and administrative stronghold in Matang constructed by Malay chief Ngah Ibrahim during the Larut tin era." },
+      { name: "Kota Melawati", state: "Selangor", period: "18th–19th Century", desc: "Hilltop defensive stronghold overlooking the Selangor River estuary, known for its earthen walls, cannons, and royal mausoleum." }
+    ];
+
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navTo(id) {
+      const idx = ['home', 'collections', 'search', 'profiles', 'implementation', 'about'].indexOf(id);
+      const btn = document.querySelectorAll('nav button')[idx];
+      showPage(id, btn);
+    }
+
+    function renderStats() {
+      const pdf = archiveItems.filter(i => i.format === 'PDF').length;
+      const img = archiveItems.filter(i => i.format === 'Image').length;
+      const av = archiveItems.filter(i => i.format === 'Audiovisual').length;
+      document.getElementById('stats-row').innerHTML = `
+        <div class="stat-card"><div class="num">${archiveItems.length}</div><div class="label">Total Archived Records</div></div>
+        <div class="stat-card"><div class="num">${pdf}</div><div class="label">Documents (PDF)</div></div>
+        <div class="stat-card"><div class="num">${img}</div><div class="label">Images &amp; Maps</div></div>
+        <div class="stat-card"><div class="num">${av}</div><div class="label">Audiovisual (MP4/MP3)</div></div>
+        <div class="stat-card"><div class="num">${fortProfiles.length}</div><div class="label">Historical Fort Sites</div></div>
+      `;
+    }
+
+    function cardHTML(item) {
+      return `
+        <div class="card">
+          <div>
+            <div>
+              <span class="badge">${item.format}</span>
+              <span class="badge">${item.state}</span>
+              <span class="badge badge-status">${item.status}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.5rem;">
+            <small style="color:var(--muted);">ID: ${item.id}</small>
+            <button class="btn" onclick="openMetadata('${item.id}')">View Metadata</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeatured() {
+      document.getElementById('featured-grid').innerHTML = archiveItems.slice(0, 3).map(cardHTML).join('');
+    }
+
+    function filterCollection(format) {
+      const list = format === 'All' ? archiveItems : archiveItems.filter(i => i.format === format);
+      document.getElementById('collections-grid').innerHTML = list.map(cardHTML).join('');
+    }
+
+    function renderProfiles() {
+      document.getElementById('profiles-grid').innerHTML = fortProfiles.map(f => {
+        const count = archiveItems.filter(i => i.fort === f.name).length;
+        return `
+          <div class="card">
+            <div>
+              <span class="badge">${f.state}</span>
+              <span class="badge">${f.period}</span>
+              <h3>${f.name}</h3>
+              <p>${f.desc}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <small style="color:var(--muted);">${count} linked record(s)</small>
+              <button class="btn btn-primary" onclick="filterByFort('${f.name}')">View Records</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterByFort(fortName) {
+      document.getElementById('searchInput').value = fortName;
+      document.getElementById('stateFilter').value = 'All';
+      document.getElementById('formatFilter').value = 'All';
+      navTo('search');
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const st = document.getElementById('stateFilter').value;
+      const fmt = document.getElementById('formatFilter').value;
+      const filtered = archiveItems.filter(i =>
+        (st === 'All' || i.state === st) &&
+        (fmt === 'All' || i.format === fmt) &&
+        (
+          i.id.toLowerCase().includes(q) ||
+          i.title.toLowerCase().includes(q) ||
+          i.fort.toLowerCase().includes(q) ||
+          i.state.toLowerCase().includes(q) ||
+          i.keywords.toLowerCase().includes(q) ||
+          i.org.toLowerCase().includes(q) ||
+          i.desc.toLowerCase().includes(q)
+        )
+      );
+      document.getElementById('resultCount').textContent = `Showing ${filtered.length} of ${archiveItems.length} archived records`;
+      document.getElementById('directory-body').innerHTML = filtered.map(i => `
+        <tr>
+          <td><code>${i.id}</code></td>
+          <td><strong>${i.title}</strong></td>
+          <td>${i.fort}</td>
+          <td>${i.state}</td>
+          <td>${i.format}</td>
+          <td><code>${i.warc}</code></td>
+          <td>${i.dateCaptured}</td>
+          <td><button class="btn" style="padding:0.35rem 0.7rem;" onclick="openMetadata('${i.id}')">Metadata</button></td>
+        </tr>
+      `).join('') || `<tr><td colspan="8" style="text-align:center; padding:1.25rem;">No matching archival records found.</td></tr>`;
+    }
+
+    function openMetadata(id) {
+      const i = archiveItems.find(x => x.id === id);
+      if (!i) return;
+      document.getElementById('modalTitle').textContent = i.title;
+      document.getElementById('modalSubtitle').textContent = `${i.id} • ${i.fort} (${i.state})`;
+      document.getElementById('modalBody').innerHTML = `
+        <table>
+          <tr><th colspan="2">Descriptive Metadata</th></tr>
+          <tr><td style="width:34%;"><strong>Title of Content</strong></td><td>${i.title}</td></tr>
+          <tr><td><strong>Fort / Site &amp; State</strong></td><td>${i.fort}, ${i.state}</td></tr>
+          <tr><td><strong>Organization / Author</strong></td><td>${i.org} / ${i.author}</td></tr>
+          <tr><td><strong>Keywords</strong></td><td>${i.keywords}</td></tr>
+          <tr><td><strong>Description</strong></td><td>${i.desc}</td></tr>
+          <tr><th colspan="2">Technical Metadata</th></tr>
+          <tr><td><strong>Original Website Link</strong></td><td><code>${i.sourceUrl}</code></td></tr>
+          <tr><td><strong>Format &amp; Size / Duration</strong></td><td>${i.format} — ${i.size}</td></tr>
+          <tr><td><strong>Capture Speed</strong></td><td>${i.duration}</td></tr>
+          <tr><td><strong>WARC Package</strong></td><td><code>${i.warc}</code></td></tr>
+          <tr><th colspan="2">Preservation Metadata</th></tr>
+          <tr><td><strong>Date Captured</strong></td><td>${i.dateCaptured}</td></tr>
+          <tr><td><strong>No. of Files Archived</strong></td><td>${i.files}</td></tr>
+          <tr><td><strong>Preservation Status</strong></td><td><span class="badge badge-status">${i.status}</span></td></tr>
+          <tr><td><strong>Integrity Checksum</strong></td><td><code>${i.checksum}</code></td></tr>
+        </table>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'modalBackdrop') closeModalBtn();
+    }
+    function closeModalBtn() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    renderStats();
+    renderFeatured();
+    filterCollection('All');
+    renderProfiles();
+    renderDirectory();
+  </script>
+</body>
+</html>

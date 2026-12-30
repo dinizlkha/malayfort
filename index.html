@@ -1,257 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Descriptive Metadata (ICM561 Standard) -->
-  <meta name="title" content="MalayFort Archive — Web Archiving Repository for Historical Malay Forts and Defensive Structures" />
-  <meta name="description" content="MalayFort Archive is a curated web portal repository preserving historical documents (PDF), images/maps (JPEG/PNG), and audiovisual materials (MP4/MP3) on Malay forts and defensive structures in Malaysia." />
-  <meta name="keywords" content="MalayFort Archive, Malay Forts, Defensive Structures, Web Archiving, ICM561, UiTM, Kota Kuala Kedah, Kota Lukut, Kota Ngah Ibrahim, Kota Melawati, Digital Preservation" />
-  <meta name="author" content="ICM561 Group SI2634A — Nur Sorfina Bahirah, Khairun Awanis, Dini Zulaikha, Wan Nur Mazeda Zazleen" />
-  <meta name="organization" content="Universiti Teknologi MARA (UiTM), Faculty of Information Science" />
-  <!-- Technical & Preservation Metadata -->
-  <meta name="repository.type" content="Website / Portal Repository" />
-  <meta name="preservation.standard" content="Descriptive, Technical & Preservation HTML Metadata (Dublin Core / PREMIS-inspired)" />
-  <meta name="preservation.date_created" content="2026-12-30" />
-  <meta name="preservation.status" content="Active — Read-Only Curated Archive" />
-  <meta name="preservation.file_formats" content="PDF, JPEG, PNG, MP4, MP3, WARC" />
-  <title>MalayFort Archive — Historical Malay Forts &amp; Defensive Structures</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>MalayFort Archive — Utama</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="MalayFort Archive web repository for historical Malay forts and defensive structures." />
+  <meta name="author" content="ICM561 Group SI2634A" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>MalayFort Archive</h1>
-        <p>A Web Archiving Repository for Historical Malay Forts &amp; Defensive Structures</p>
-      </div>
-      <div class="header-meta">
-        <div>UiTM &bull; Faculty of Information Science</div>
-        <div>ICM561 Web Archiving &bull; Group SI2634A</div>
-      </div>
-    </div>
-  </header>
-
-  <nav aria-label="Main Navigation">
-    <div class="nav-inner">
-      <button class="active" onclick="showPage('home', this)">Home</button>
-      <button onclick="showPage('collections', this)">Collections (Archive)</button>
-      <button onclick="showPage('search', this)">Search &amp; Directory</button>
-      <button onclick="showPage('profiles', this)">Fort Profiles</button>
-      <button onclick="showPage('implementation', this)">Implementation &amp; Metadata</button>
-      <button onclick="showPage('about', this)">About &amp; References</button>
-    </div>
-  </nav>
-
-  <main>
-    <!-- HOME -->
-    <section id="home" class="page active">
-      <div class="hero">
-        <h2>Preserving Malaysia's Defensive Heritage</h2>
-        <p>A structured Web Portal Repository dedicated to collecting, organizing, and preserving historical documents (PDF), images &amp; maps (JPEG/PNG), and audiovisual materials (MP4/MP3) documenting Malay forts and defensive structures—complete with standardized descriptive, technical, and preservation metadata.</p>
-        <button class="btn" onclick="navTo('collections')">Browse Collections</button>
-        <button class="btn btn-primary" style="margin-left:0.5rem;" onclick="navTo('search')">Search Archive</button>
-        <button class="btn btn-primary" style="margin-left:0.5rem;" onclick="navTo('implementation')">View Implementation</button>
-      </div>
-
-      <div class="stats-row" id="stats-row"></div>
-
-      <h3 class="section-title">Featured Archival Records</h3>
-      <div class="grid" id="featured-grid"></div>
-    </section>
-
-    <!-- COLLECTIONS -->
-    <section id="collections" class="page">
-      <h2 class="section-title">Collections (Main Archive Hub)</h2>
-      <p>Browse curated, read-only web archive objects grouped by format. Every item includes full <strong>Descriptive</strong>, <strong>Technical</strong>, and <strong>Preservation</strong> metadata records plus WARC package references.</p>
-      <div class="controls">
-        <button class="btn" onclick="filterCollection('All')">All Formats</button>
-        <button class="btn btn-outline" onclick="filterCollection('PDF')">Documents (PDF)</button>
-        <button class="btn btn-outline" onclick="filterCollection('Image')">Images &amp; Maps (JPEG/PNG)</button>
-        <button class="btn btn-outline" onclick="filterCollection('Audiovisual')">Audiovisual (MP4/MP3)</button>
-      </div>
-      <div class="grid" id="collections-grid"></div>
-    </section>
-
-    <!-- SEARCH / DIRECTORY -->
-    <section id="search" class="page">
-      <h2 class="section-title">Search &amp; Archive Directory</h2>
-      <p>Filter archived items by keyword, historical fort name, state/location, or digital file format.</p>
-      <div class="controls">
-        <input type="text" id="searchInput" placeholder="Search by title, fort name, keyword, or organization..." oninput="renderDirectory()" />
-        <select id="stateFilter" onchange="renderDirectory()">
-          <option value="All">All States</option>
-          <option value="Kedah">Kedah</option>
-          <option value="Negeri Sembilan">Negeri Sembilan</option>
-          <option value="Perak">Perak</option>
-          <option value="Selangor">Selangor</option>
-        </select>
-        <select id="formatFilter" onchange="renderDirectory()">
-          <option value="All">All Formats</option>
-          <option value="PDF">PDF</option>
-          <option value="Image">Image</option>
-          <option value="Audiovisual">Audiovisual</option>
-        </select>
-      </div>
-      <div id="resultCount" class="result-count"></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Title</th>
-              <th>Fort / Site</th>
-              <th>State</th>
-              <th>Format</th>
-              <th>WARC Package</th>
-              <th>Captured</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="directory-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- FORT PROFILES -->
-    <section id="profiles" class="page">
-      <h2 class="section-title">Historical Fort Profiles</h2>
-      <p>Contextual profiles linking Malaysia's historic defensive structures directly to their preserved digital records.</p>
-      <div class="grid" id="profiles-grid"></div>
-    </section>
-
-    <!-- IMPLEMENTATION & METADATA -->
-    <section id="implementation" class="page">
-      <h2 class="section-title">Implementation &amp; Metadata Standards</h2>
-      <div class="card">
-        <h3>Operational Web Archiving Workflow</h3>
-        <p>MalayFort Archive follows a five-stage preservation workflow aligned with ICM561 Web Archiving standards:</p>
-        <div class="workflow-grid">
-          <div class="step-box">
-            <div class="step-num">Stage 1</div>
-            <strong>Selection &amp; Acquisition</strong>
-            <p class="step-desc">Identify authoritative web sources covering historical Malay forts and defensive structures.</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">Stage 2</div>
-            <strong>Capture &amp; Preparation</strong>
-            <p class="step-desc">Normalize PDFs, images, maps, and audiovisual files into stable, read-only web formats.</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">Stage 3</div>
-            <strong>Metadata Tagging</strong>
-            <p class="step-desc">Embed descriptive, technical, and preservation metadata in HTML <code>&lt;head&gt;</code> and item records.</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">Stage 4</div>
-            <strong>Web Publishing</strong>
-            <p class="step-desc">Organize objects into categorized Collections, Fort Profiles, and searchable Directory tables.</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">Stage 5</div>
-            <strong>Access &amp; Retrieval</strong>
-            <p class="step-desc">Enable researchers and visitors to search, filter, preview, and inspect provenance metadata.</p>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="section-title">HTML &lt;head&gt; Metadata Applied</h3>
-      <p>The following standardized metadata tags are embedded directly in the portal's <code>&lt;head&gt;</code> element for indexing, discoverability, and archival context:</p>
-      <pre>&lt;meta name="title" content="MalayFort Archive — Web Archiving Repository" /&gt;
-&lt;meta name="description" content="Preserving PDF, JPEG/PNG, and MP4/MP3 records on historical Malay forts." /&gt;
-&lt;meta name="keywords" content="MalayFort Archive, Malay Forts, ICM561, UiTM, Web Archiving" /&gt;
-&lt;meta name="author" content="ICM561 Group SI2634A" /&gt;
-&lt;meta name="repository.type" content="Website / Portal Repository" /&gt;
-&lt;meta name="preservation.standard" content="Descriptive, Technical &amp; Preservation HTML Metadata" /&gt;
-&lt;meta name="preservation.date_created" content="2026-12-30" /&gt;
-&lt;meta name="preservation.status" content="Active — Read-Only Curated Archive" /&gt;</pre>
-
-      <h3 class="section-title">Three-Tier Metadata Schema Table</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Metadata Type</th>
-              <th>Fields / Columns</th>
-              <th>Purpose in MalayFort Archive</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Descriptive Metadata</strong></td>
-              <td>Title of Content, Fort Name, State/Location, Organization, Author, Description, Keywords</td>
-              <td>Supports indexing, categorization, and keyword search discovery across the portal.</td>
-            </tr>
-            <tr>
-              <td><strong>Technical Metadata</strong></td>
-              <td>Original Website URL, File Format, File Size / Duration, No. of Archive Files, WARC Package</td>
-              <td>Documents file structure and format compatibility to prevent technical obsolescence.</td>
-            </tr>
-            <tr>
-              <td><strong>Preservation Metadata</strong></td>
-              <td>Date Captured, Last Verified Date, Preservation Status, Archive Integrity Note, Checksum (SHA-256)</td>
-              <td>Maintains authenticity, provenance, and long-term auditability of read-only holdings.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ABOUT & REFERENCES -->
-    <section id="about" class="page">
-      <h2 class="section-title">About MalayFort Archive &amp; References</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Project Objectives</h3>
-          <ul class="bullet-list">
-            <li>To identify, collect, and preserve digital web resources (documents, images, and audiovisual materials) related to Historical Malay Forts and Defensive Structures within a structured web archive repository.</li>
-            <li>To design and implement a functional website/portal repository supported by standardized web archiving metadata (descriptive, technical, and preservation metadata) to ensure long-term accessibility and discoverability.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Team Member Roles (Group SI2634A)</h3>
-          <ul class="bullet-list">
-            <li><strong>Nur Sorfina Bahirah Binti Amidun (2026133071)</strong> — Project Lead &amp; Content Architecture</li>
-            <li><strong>Khairun Awanis Binti Ab Rahman (2026122207)</strong> — Metadata Specialist &amp; Documentation</li>
-            <li><strong>Dini Zulaikha Binti Mohd Shukr (2026138781)</strong> — Web Portal Developer &amp; UI/UX Design</li>
-            <li><strong>Wan Nur Mazeda Zazleen Binti Wan Mohd Zakri (2026122571)</strong> — Collection Curator &amp; Quality Testing</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="section-title">Academic &amp; Archival References</h3>
-      <div class="card">
-        <ul class="bullet-list ref-list">
-          <li>Allen, M. (2008). Digital curation &amp; digital archiving: A view from the American Archivist. <em>The American Archivist</em>, 71(2), 530–547.</li>
-          <li>Gupta, A., &amp; Sharma, R. (2017). Web archiving techniques, challenges, and solutions. <em>Library Hi Tech News</em>, 34(8), 5–15.</li>
-          <li>MacCallum, S., &amp; Kirschenbaum, M. (2011). Digital preservation theory and application. <em>International Journal of Digital Curation</em>, 6(2), 61–78.</li>
-          <li>Mitchell, A. D. (2019). Scalability and flexibility in web archiving. <em>Digital Preservation Quarterly</em>, 9(3), 34–50.</li>
-          <li>Ramadhani, M. A., &amp; Suyanto, E. (2023). Design and implementation of a web-based digital archiving system for academic research. <em>Journal of Information Technology</em>, 12(5), 50–62.</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <!-- METADATA MODAL -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
-    <div class="modal" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <div>
-          <h3 id="modalTitle" class="modal-title"></h3>
-          <small id="modalSubtitle" class="muted-text"></small>
-        </div>
-        <button class="btn btn-primary" onclick="closeModalBtn()">Close</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
+<div class="header">
+  <h1>MALAYFORT ARCHIVE — REPOSITORY PORTAL</h1>
+  <p>Koleksi arkib web berkaitan kubu Melayu bersejarah dan struktur pertahanan (PDF, JPEG/PNG, MP4/MP3) dengan metadata deskriptif, teknikal, dan pemeliharaan.</p>
+</div>
+<div class="banner-strip">
+  <strong>ICM561 Web Archiving</strong> &bull; Group SI2634A &bull; Read-Only Curated Heritage Repository &bull; Captured: 30 Dec 2026
+</div>
+<div class="topnav">
+  <a href="index.html">UTAMA</a>
+  <a href="koleksi.html">KOLEKSI</a>
+  <a href="webarchive.html">PROFIL KUBU &amp; ARKIB</a>
+  <a href="contact.html">HUBUNGI &amp; IMPLEMENTASI</a>
+</div>
+<div class="container">
+  <div class="row">
+    <div class="column"><div class="card"><h2>KOLEKSI DOKUMEN (PDF)</h2><p>Laporan sejarah, artikel ilmiah, risalah, dan rekod arkib berkaitan seni bina serta pertahanan kubu Melayu.</p><a class="btn" href="koleksi.html?format=PDF">Lihat Dokumen PDF</a></div></div>
+    <div class="column"><div class="card"><h2>KOLEKSI IMEJ &amp; PETA</h2><p>Foto bersejarah, pelan lantai, peta topografi, dan lakaran struktur (JPEG/PNG) dengan rujukan tangkapan.</p><a class="btn" href="koleksi.html?format=Image">Lihat Imej &amp; Peta</a></div></div>
+    <div class="column"><div class="card"><h2>KOLEKSI AUDIOVISUAL</h2><p>Dokumentari ringkas, lawatan maya, dan rakaman sejarah lisan (MP4/MP3) berkaitan tapak pertahanan.</p><a class="btn" href="koleksi.html?format=Audiovisual">Lihat Audiovisual</a></div></div>
   </div>
-
-  <footer>
-    <p>&copy; 2026 MalayFort Archive | Universiti Teknologi MARA (UiTM) — Web Archiving (ICM561) | Group SI2634A</p>
-    <p>Prepared for Dr. Farrah Diana Binti Saiful Bahry &bull; Last Updated: 30 December 2026</p>
-  </footer>
-
-  <script src="archivedata.js"></script>
-  <script src="app.js"></script>
+  <div class="meta-box">
+    <h3>Ringkasan Metadata Repositori (HTML &lt;head&gt; &amp; Skema 3 Lapisan)</h3>
+    <table class="archive-table">
+      <thead><tr><th>Jenis Metadata</th><th>Medan Utama</th><th>Contoh Nilai dalam MalayFort Archive</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Descriptive</strong></td><td>Title, Fort Name, State, Organization, Keywords</td><td>Kota Kuala Kedah Historical Report; Arkib Negara Malaysia; Kedah</td></tr>
+        <tr><td><strong>Technical</strong></td><td>Source URL, Format, Size/Duration, WARC File</td><td>4.8 MB (PDF); 12 files; <code>kota_kuala_kedah_2026.warc</code></td></tr>
+        <tr><td><strong>Preservation</strong></td><td>Date Captured, Status, Checksum (SHA-256)</td><td>2026-12-30; Verified Read-Only; <code>sha256:9f86d0...</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<footer>
+  <p>This project is for academic purposes only! | ICM561 | 2026</p>
+  <p>Updated by: Nur Sorfina Bahirah, Khairun Awanis, Dini Zulaikha, Wan Nur Mazeda Zazleen | Group SI2634A</p>
+  <p>Advisor: Dr. Farrah Diana Saiful Bahry <a href="mailto:farrahdiana@uitm.edu.my">Emel</a></p>
+  <p>Powered By: <img src="IMAGE/httrack1.png" alt="HTTrack Logo" width="140" height="36" style="vertical-align:middle;"></p>
+</footer>
+<script>document.querySelectorAll('.topnav a')[0].classList.add('active');</script>
 </body>
 </html>

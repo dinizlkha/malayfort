@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>MalayFort Archive — Koleksi &amp; Carian</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+<body>
+<div class="header">
+  <h1>MALAYFORT ARCHIVE — REPOSITORY PORTAL</h1>
+  <p>Koleksi arkib web berkaitan kubu Melayu bersejarah dan struktur pertahanan (PDF, JPEG/PNG, MP4/MP3) dengan metadata deskriptif, teknikal, dan pemeliharaan.</p>
+</div>
+<div class="banner-strip">
+  <strong>ICM561 Web Archiving</strong> &bull; Group SI2634A &bull; Read-Only Curated Heritage Repository &bull; Captured: 30 Dec 2026
+</div>
+<div class="topnav">
+  <a href="index.html">UTAMA</a>
+  <a href="koleksi.html">KOLEKSI</a>
+  <a href="webarchive.html">PROFIL KUBU &amp; ARKIB</a>
+  <a href="contact.html">HUBUNGI &amp; IMPLEMENTASI</a>
+</div>
+<div class="container">
+  <h2>Direktori Bahan Arkib &amp; Fungsi Pencarian</h2>
+  <p>Tapis rekod mengikut kata kunci, nama kubu, negeri, atau format fail. Klik <strong>Metadata</strong> untuk melihat rekod penuh.</p>
+  <div class="filter-bar">
+    <input type="text" id="q" placeholder="Cari tajuk, nama kubu, organisasi, atau kata kunci..." oninput="renderTable()" />
+    <select id="state" onchange="renderTable()">
+      <option value="All">Semua Negeri</option>
+      <option value="Kedah">Kedah</option>
+      <option value="Negeri Sembilan">Negeri Sembilan</option>
+      <option value="Perak">Perak</option>
+      <option value="Selangor">Selangor</option>
+    </select>
+    <select id="fmt" onchange="renderTable()">
+      <option value="All">Semua Format</option>
+      <option value="PDF">PDF</option>
+      <option value="Image">Image (JPEG/PNG)</option>
+      <option value="Audiovisual">Audiovisual (MP4/MP3)</option>
+    </select>
+  </div>
+  <p id="countText"><strong>Memuatkan rekod...</strong></p>
+  <table class="archive-table">
+    <thead><tr><th>ID</th><th>Tajuk Bahan</th><th>Kubu / Negeri</th><th>Format</th><th>WARC</th><th>Tarikh</th><th>Tindakan</th></tr></thead>
+    <tbody id="archiveBody"></tbody>
+  </table>
+  <div class="meta-box" id="inspectorBox"><h3>Pemeriksa Metadata Penuh</h3><p>Pilih mana-mana baris di atas.</p></div>
+</div>
+<footer>
+  <p>This project is for academic purposes only! | ICM561 | 2026</p>
+  <p>Updated by: Nur Sorfina Bahirah, Khairun Awanis, Dini Zulaikha, Wan Nur Mazeda Zazleen | Group SI2634A</p>
+  <p>Advisor: Dr. Farrah Diana Saiful Bahry <a href="mailto:farrahdiana@uitm.edu.my">Emel</a></p>
+  <p>Powered By: <img src="IMAGE/httrack1.png" alt="HTTrack Logo" width="140" height="36" style="vertical-align:middle;"></p>
+</footer>
+<script src="archive-data.js"></script>
+<script>
+  document.querySelectorAll('.topnav a')[1].classList.add('active');
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('format')) document.getElementById('fmt').value = params.get('format');
+  if (params.get('fort')) document.getElementById('q').value = params.get('fort');
+  function renderTable() {
+    const q = document.getElementById('q').value.toLowerCase().trim();
+    const st = document.getElementById('state').value;
+    const fmt = document.getElementById('fmt').value;
+    const rows = archiveItems.filter((item) =>
+      (st === 'All' || item.state === st) && (fmt === 'All' || item.format === fmt) &&
+      (item.id.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.fort.toLowerCase().includes(q) || item.state.toLowerCase().includes(q) || item.org.toLowerCase().includes(q) || item.keywords.toLowerCase().includes(q))
+    );
+    document.getElementById('countText').innerHTML = `<strong>Memaparkan ${rows.length} daripada ${archiveItems.length} rekod arkib</strong>`;
+    document.getElementById('archiveBody').innerHTML = rows.map((item) => `
+      <tr>
+        <td><code>${item.id}</code></td>
+        <td><strong>${item.title}</strong><br><small>${item.desc}</small></td>
+        <td>${item.fort}<br><span class="badge">${item.state}</span></td>
+        <td>${item.format}</td>
+        <td><code>${item.warc}</code></td>
+        <td>${item.dateCaptured}</td>
+        <td><button class="btn" onclick="inspectItem('${item.id}')">Metadata</button></td>
+      </tr>
+    `).join('') || '<tr><td colspan="7" style="text-align:center;">Tiada rekod sepadan.</td></tr>';
+    if (rows.length > 0) inspectItem(rows[0].id);
+  }
+  function inspectItem(id) {
+    const item = archiveItems.find((x) => x.id === id);
+    if (!item) return;
+    document.getElementById('inspectorBox').innerHTML = `
+      <h3>Metadata Penuh: ${item.title} (<code>${item.id}</code>)</h3>
+      <table class="archive-table">
+        <tr><th>Descriptive</th><td><strong>Fort:</strong> ${item.fort} (${item.state}) | <strong>Org:</strong> ${item.org} | <strong>Keywords:</strong> ${item.keywords}</td></tr>
+        <tr><th>Technical</th><td><strong>URL:</strong> <code>${item.sourceUrl}</code> | <strong>Size:</strong> ${item.size} | <strong>WARC:</strong> <code>${item.warc}</code></td></tr>
+        <tr><th>Preservation</th><td><strong>Captured:</strong> ${item.dateCaptured} | <strong>Files:</strong> ${item.files} | <strong>Status:</strong> ${item.status} | <strong>Checksum:</strong> <code>${item.checksum}</code></td></tr>
+      </table>
+    `;
+  }
+  renderTable();
+</script>
+</body>
+</html>

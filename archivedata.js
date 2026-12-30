@@ -1,0 +1,143 @@
+const archiveItems = [
+  {
+    id: "MFA-001",
+    title: "Kota Kuala Kedah Historical Report",
+    fort: "Kota Kuala Kedah",
+    state: "Kedah",
+    format: "PDF",
+    org: "Arkib Negara Malaysia",
+    author: "Heritage Research Unit",
+    keywords: "Kedah, masonry fort, maritime defense, 18th century",
+    desc: "Archival report detailing the brick walls, gateway architecture, and strategic coastal defense role of Kota Kuala Kedah.",
+    sourceUrl: "https://example.gov.my/archive/kota-kuala-kedah-report",
+    size: "4.8 MB (PDF, 28 pages)",
+    files: "12 files archived",
+    duration: "Captured in 41 sec",
+    warc: "kota_kuala_kedah_2026.warc",
+    dateCaptured: "2026-12-30",
+    status: "Verified Read-Only",
+    checksum: "sha256:9f86d081884c7d659a2feaa0c55ad015"
+  },
+  {
+    id: "MFA-002",
+    title: "Kota Lukut Topographic Map & Floor Plan",
+    fort: "Kota Lukut",
+    state: "Negeri Sembilan",
+    format: "Image",
+    org: "Malay Heritage Survey",
+    author: "Cartography Archive",
+    keywords: "Lukut, Raja Jumaat, hill fort, ramparts, blueprint",
+    desc: "High-resolution PNG/JPEG scan of the hill fort ramparts, defensive ditches, and surrounding tin-mining settlement layout.",
+    sourceUrl: "https://example.org.my/heritage/kota-lukut-plan",
+    size: "3.2 MB (PNG, 3840x2160)",
+    files: "8 files archived",
+    duration: "Captured in 24 sec",
+    warc: "kota_lukut_maps_2026.warc",
+    dateCaptured: "2026-12-30",
+    status: "Verified Read-Only",
+    checksum: "sha256:4b227777d4dd1fc61c6f884f48641d02"
+  },
+  {
+    id: "MFA-003",
+    title: "Kota Ngah Ibrahim Virtual Tour & Oral History",
+    fort: "Kota Ngah Ibrahim",
+    state: "Perak",
+    format: "Audiovisual",
+    org: "Malaysian Cultural Media",
+    author: "Documentary Team",
+    keywords: "Matang, Larut, oral history, virtual tour, Perak",
+    desc: "MP4 documentary and oral history walkthrough covering the fortified residence and administrative complex in Matang, Perak.",
+    sourceUrl: "https://example.org.my/media/kota-ngah-ibrahim-tour",
+    size: "42.5 MB (MP4, 06:40)",
+    files: "5 files archived",
+    duration: "Captured in 1 min 13 sec",
+    warc: "kota_ngah_ibrahim_av_2026.warc",
+    dateCaptured: "2026-12-30",
+    status: "Verified Read-Only",
+    checksum: "sha256:ef2d127de37b942baad06145e54b0c61"
+  },
+  {
+    id: "MFA-004",
+    title: "Kota Melawati Coastal Defense Essay",
+    fort: "Kota Melawati",
+    state: "Selangor",
+    format: "PDF",
+    org: "UiTM Historical Collection",
+    author: "ICM561 Case Study",
+    keywords: "Kuala Selangor, cannons, earthen fort, estuary",
+    desc: "Scholarly overview examining the earthen defenses, colonial-era cannons, and strategic estuary position of Kota Melawati.",
+    sourceUrl: "https://example.edu.my/uitm/kota-melawati-essay",
+    size: "2.1 MB (PDF, 14 pages)",
+    files: "6 files archived",
+    duration: "Captured in 19 sec",
+    warc: "kota_melawati_doc_2026.warc",
+    dateCaptured: "2026-12-30",
+    status: "Verified Read-Only",
+    checksum: "sha256:e7f6c011776e8db7cd330b54174fd76f"
+  },
+  {
+    id: "MFA-005",
+    title: "Kota Kuala Kedah Archival Photography Set",
+    fort: "Kota Kuala Kedah",
+    state: "Kedah",
+    format: "Image",
+    org: "Malaysian Architectural Archive",
+    author: "Field Documentation Unit",
+    keywords: "Kedah, photography, brick gate, bastion, JPEG",
+    desc: "Preserved JPEG gallery documenting structural masonry details, cannon embrasures, and the riverfront wall of Kota Kuala Kedah.",
+    sourceUrl: "https://example.org.my/photos/kota-kuala-kedah-set",
+    size: "11.4 MB (JPEG, 9 images)",
+    files: "10 files archived",
+    duration: "Captured in 32 sec",
+    warc: "kota_kuala_kedah_photos_2026.warc",
+    dateCaptured: "2026-12-30",
+    status: "Verified Read-Only",
+    checksum: "sha256:7902699be42c8a8e46fbbb4501726517"
+  },
+  {
+    id: "MFA-006",
+    title: "Kota Lukut Defensive Heritage Audio Brief",
+    fort: "Kota Lukut",
+    state: "Negeri Sembilan",
+    format: "Audiovisual",
+    org: "Negeri Sembilan Heritage Oral Archive",
+    author: "Curatorial Narrator",
+    keywords: "Lukut, audio guide, MP3, heritage narration",
+    desc: "MP3 oral brief summarizing the 19th-century construction and historical significance of Kota Lukut for researchers and students.",
+    sourceUrl: "https://example.org.my/audio/kota-lukut-brief",
+    size: "8.7 MB (MP3, 04:15)",
+    files: "3 files archived",
+    duration: "Captured in 15 sec",
+    warc: "kota_lukut_audio_2026.warc",
+    dateCaptured: "2026-12-30",
+    status: "Verified Read-Only",
+    checksum: "sha256:2c624232cdd221771294dfbb310aca00"
+  }
+];
+
+const fortProfiles = [
+  {
+    name: "Kota Kuala Kedah",
+    state: "Kedah",
+    period: "18th Century",
+    desc: "Historic coastal fortress guarding the mouth of the Kedah River, reconstructed in brick to defend against maritime threats."
+  },
+  {
+    name: "Kota Lukut",
+    state: "Negeri Sembilan",
+    period: "19th Century",
+    desc: "Strategic hill fort built by Raja Jumaat to protect the thriving Lukut tin-mining settlement, featuring earthen ramparts and bastions."
+  },
+  {
+    name: "Kota Ngah Ibrahim",
+    state: "Perak",
+    period: "19th Century",
+    desc: "Fortified residence and administrative stronghold in Matang constructed by Malay chief Ngah Ibrahim during the Larut tin era."
+  },
+  {
+    name: "Kota Melawati",
+    state: "Selangor",
+    period: "18th–19th Century",
+    desc: "Hilltop defensive stronghold overlooking the Selangor River estuary, known for its earthen walls, cannons, and royal mausoleum."
+  }
+];

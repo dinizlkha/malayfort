@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>MalayFort Archive — Hubungi &amp; Implementasi</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+<body>
+<div class="header">
+  <h1>MALAYFORT ARCHIVE — REPOSITORY PORTAL</h1>
+  <p>Koleksi arkib web berkaitan kubu Melayu bersejarah dan struktur pertahanan (PDF, JPEG/PNG, MP4/MP3) dengan metadata deskriptif, teknikal, dan pemeliharaan.</p>
+</div>
+<div class="banner-strip">
+  <strong>ICM561 Web Archiving</strong> &bull; Group SI2634A &bull; Read-Only Curated Heritage Repository &bull; Captured: 30 Dec 2026
+</div>
+<div class="topnav">
+  <a href="index.html">UTAMA</a>
+  <a href="koleksi.html">KOLEKSI</a>
+  <a href="webarchive.html">PROFIL KUBU &amp; ARKIB</a>
+  <a href="contact.html">HUBUNGI &amp; IMPLEMENTASI</a>
+</div>
+<div class="container">
+  <div class="row">
+    <div class="column" style="width:50%;">
+      <div class="card">
+        <h2>Penerangan Implementasi</h2>
+        <p>Portal ini mengekalkan gaya multi-halaman templat ZIP anda (<code>index.html</code>, <code>koleksi.html</code>, <code>webarchive.html</code>, <code>contact.html</code>, <code>mystyle.css</code>) dengan fungsi penuh:</p>
+        <ul>
+          <li>Carian &amp; penapis dinamik mengikut negeri dan format</li>
+          <li>Pemeriksa metadata 3 lapisan (Descriptive, Technical, Preservation)</li>
+          <li>Pautan profil kubu terus ke hasil carian</li>
+        </ul>
+        <h3>Ahli Kumpulan (SI2634A)</h3>
+        <ul>
+          <li>Nur Sorfina Bahirah Binti Amidun (2026133071)</li>
+          <li>Khairun Awanis Binti Ab Rahman (2026122207)</li>
+          <li>Dini Zulaikha Binti Mohd Shukr (2026138781)</li>
+          <li>Wan Nur Mazeda Zazleen Binti Wan Mohd Zakri (2026122571)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="column" style="width:50%;">
+      <div class="card">
+        <h2>Hubungi / Maklum Balas Arkib</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <label for="name">Nama</label><input id="name" type="text" required placeholder="Nama penuh" />
+          <label for="email">Emel</label><input id="email" type="email" required placeholder="nama@uitm.edu.my" />
+          <label for="msg">Catatan / Pertanyaan</label><textarea id="msg" rows="4" required placeholder="Nyatakan ID rekod (cth: MFA-001)"></textarea>
+          <br><br><button class="btn" type="submit">Hantar Catatan (Demo)</button>
+        </form>
+        <p id="formStatus" style="margin-top:10px; font-weight:600; color:#1f3a68;"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>This project is for academic purposes only! | ICM561 | 2026</p>
+  <p>Updated by: Nur Sorfina Bahirah, Khairun Awanis, Dini Zulaikha, Wan Nur Mazeda Zazleen | Group SI2634A</p>
+  <p>Advisor: Dr. Farrah Diana Saiful Bahry <a href="mailto:farrahdiana@uitm.edu.my">Emel</a></p>
+  <p>Powered By: <img src="IMAGE/httrack1.png" alt="HTTrack Logo" width="140" height="36" style="vertical-align:middle;"></p>
+</footer>
+<script>
+  document.querySelectorAll('.topnav a')[3].classList.add('active');
+  function handleSubmit(e) { e.preventDefault(); document.getElementById('formStatus').textContent = 'Catatan direkodkan secara tempatan (repositori read-only statik).'; }
+</script>
+</body>
+</html>
